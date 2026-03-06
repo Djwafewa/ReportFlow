@@ -1,4 +1,4 @@
-import { Outlet, NavLink } from 'react-router-dom'
+import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
   FolderOpen,
@@ -6,7 +6,8 @@ import {
   FileText,
   Settings,
   Menu,
-  X
+  X,
+  Archive,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -15,11 +16,25 @@ const navItems = [
   { to: '/projects', icon: FolderOpen, label: 'Projects' },
   { to: '/field-data', icon: ClipboardList, label: 'Field Data' },
   { to: '/reports', icon: FileText, label: 'Reports' },
+  { to: '/reports/archive', icon: Archive, label: 'Report Archive' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ]
 
+const pageTitles: Record<string, string> = {
+  '/': 'Dashboard',
+  '/dashboard': 'Dashboard',
+  '/projects': 'Projects',
+  '/field-data': 'Field Data Entry',
+  '/reports': 'Report Generator',
+  '/reports/archive': 'Report Archive',
+  '/pricing': 'Pricing',
+  '/settings': 'Settings',
+}
+
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation()
+  const pageTitle = pageTitles[location.pathname] || 'ReportFlow'
 
   return (
     <div className="min-h-screen flex">
@@ -90,7 +105,7 @@ export default function Layout() {
           >
             <Menu className="w-5 h-5 text-gray-600" />
           </button>
-          <h2 className="text-lg font-semibold text-gray-800">Field Data Entry</h2>
+          <h2 className="text-lg font-semibold text-gray-800">{pageTitle}</h2>
         </header>
 
         <main className="flex-1 overflow-y-auto p-4 lg:p-8">
